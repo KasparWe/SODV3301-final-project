@@ -1,0 +1,53 @@
+@model List<UserRoleViewModel>
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h1 class="mb-3">Users</h1>
+
+<table class="table table-striped bg-white data-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>
+                    @if (user.IsCurrentUser)
+                    {
+                        @user.Role
+                    }
+                    else
+                    {
+                        <form asp-action="SetRole" asp-route-id="@user.Id" method="post" class="d-flex gap-2">
+                            <select name="role" class="form-select form-select-sm w-auto">
+                                @foreach (var role in Roles.All)
+                                {
+                                    <option value="@role" selected="@(role == user.Role)">@role</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        </form>
+                    }
+                </td>
+                <td class="text-end">
+                    @if (!user.IsCurrentUser)
+                    {
+                        <form asp-action="Delete" asp-route-id="@user.Id" method="post" class="d-inline confirm-form"
+                              data-message="Delete user @user.Email?">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

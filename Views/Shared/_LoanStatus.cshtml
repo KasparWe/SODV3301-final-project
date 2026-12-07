@@ -1,0 +1,13 @@
+@model BorrowingRow
+@if (Model.IsReturned)
+{
+    <span class="badge bg-secondary">Returned</span>
+}
+else if (Model.IsOverdue)
+{
+    <span class="badge bg-danger">Overdue</span>
+}
+else
+{
+    <span class="badge bg-warning text-dark">On loan</span>
+}

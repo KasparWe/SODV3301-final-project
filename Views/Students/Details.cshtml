@@ -1,0 +1,50 @@
+@model StudentDetailsViewModel
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<h1>@Model.Student.FullName</h1>
+
+<dl class="row bg-white p-4 rounded">
+    <dt class="col-sm-3">Student Number</dt>
+    <dd class="col-sm-9">@Model.Student.StudentNumber</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Student.Email</dd>
+    <dt class="col-sm-3">Books on loan</dt>
+    <dd class="col-sm-9">@Model.CurrentCount</dd>
+    <dt class="col-sm-3">Overdue</dt>
+    <dd class="col-sm-9">@Model.OverdueCount</dd>
+</dl>
+
+<div class="mb-4">
+    <a class="btn btn-primary" asp-controller="Borrowings" asp-action="Borrow" asp-route-studentId="@Model.Student.Id">Lend a Book</a>
+    <a class="btn btn-warning" asp-action="Edit" asp-route-id="@Model.Student.Id">Edit</a>
+    <a class="btn btn-secondary" asp-action="Index">Back</a>
+</div>
+
+<h2 class="h4">Loans</h2>
+@if (Model.Loans.Count == 0)
+{
+    <p>No loans yet.</p>
+}
+else
+{
+    <table class="table table-striped bg-white">
+        <thead>
+            <tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Loans)
+            {
+                <tr>
+                    <td>@row.BookTitle</td>
+                    <td>@row.BorrowedOn.ToString("yyyy-MM-dd")</td>
+                    <td>@row.DueDate.ToString("yyyy-MM-dd")</td>
+                    <td>@(row.ReturnedOn?.ToString("yyyy-MM-dd") ?? "-")</td>
+                    <td><partial name="_LoanStatus" model="row" /></td>
+                    <td class="text-end"><partial name="_ReturnButton" model="row" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

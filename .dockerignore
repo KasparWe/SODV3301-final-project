@@ -1,0 +1,16 @@
+.git
+.vs
+.vscode
+bin
+obj
+publish
+**/bin
+**/obj
+*.db
+*.db-*
+*.sqlite*
+.env
+.env.*
+appsettings.Local.json
+*.zip
+.DS_Store

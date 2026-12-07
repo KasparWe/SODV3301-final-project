@@ -1,0 +1,9 @@
+@model BorrowingRow
+@if (!Model.IsReturned && (User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Librarian)))
+{
+    <form asp-controller="Borrowings" asp-action="Return" asp-route-id="@Model.Id" method="post" class="d-inline confirm-form"
+          data-message="Mark &quot;@Model.BookTitle&quot; as returned?">
+        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+        <button type="submit" class="btn btn-sm btn-success">Return</button>
+    </form>
+}

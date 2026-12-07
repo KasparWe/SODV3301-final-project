@@ -1,0 +1,11 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+<h1>@Model.Title</h1>
+<p>@Model.Message</p>
+@if (Model.ShowRequestId)
+{
+    <p class="text-muted">Request ID: <code>@Model.RequestId</code></p>
+}
+<a asp-controller="Home" asp-action="Index">Back to home</a>

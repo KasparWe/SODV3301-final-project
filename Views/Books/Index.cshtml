@@ -1,0 +1,52 @@
+@model List<BookListItem>
+@{
+    ViewData["Title"] = "Books";
+    var isStaff = User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Librarian);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Books</h1>
+    @if (isStaff)
+    {
+        <a class="btn btn-primary" asp-action="Create">Add Book</a>
+    }
+</div>
+
+<table class="table table-striped bg-white data-table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Genre</td>
+                <td>@book.Year</td>
+                <td>@(book.IsAvailable ? "Available" : "On loan")</td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@book.Id">Details</a>
+                    @if (isStaff)
+                    {
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                    }
+                    @if (User.IsInRole(Roles.Admin))
+                    {
+                        <form asp-action="Delete" asp-route-id="@book.Id" method="post" class="d-inline confirm-form"
+                              data-message="Delete &quot;@book.Title&quot;?">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

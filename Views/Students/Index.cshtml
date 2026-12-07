@@ -1,0 +1,43 @@
+@model List<Student>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Students</h1>
+    <a class="btn btn-primary" asp-action="Create">Add Student</a>
+</div>
+
+<table class="table table-striped bg-white data-table">
+    <thead>
+        <tr>
+            <th>Student Number</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Books on loan</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.StudentNumber</td>
+                <td>@student.FullName</td>
+                <td>@student.Email</td>
+                <td>@student.Borrowings.Count(b => !b.IsReturned)</td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@student.Id">Details</a>
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@student.Id">Edit</a>
+                    @if (User.IsInRole(Roles.Admin))
+                    {
+                        <form asp-action="Delete" asp-route-id="@student.Id" method="post" class="d-inline confirm-form"
+                              data-message="Delete @student.FullName?">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

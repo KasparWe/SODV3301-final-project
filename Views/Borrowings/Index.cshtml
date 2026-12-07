@@ -1,0 +1,44 @@
+@model List<BorrowingRow>
+@{
+    ViewData["Title"] = "Borrowings";
+    var filter = ViewData["Filter"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Borrowings</h1>
+    <a class="btn btn-primary" asp-action="Borrow">Borrow a Book</a>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link @(filter == "all" ? "active" : "")" asp-action="Index">All</a></li>
+    <li class="nav-item"><a class="nav-link @(filter == "active" ? "active" : "")" asp-action="Index" asp-route-filter="active">On loan</a></li>
+    <li class="nav-item"><a class="nav-link @(filter == "overdue" ? "active" : "")" asp-action="Index" asp-route-filter="overdue">Overdue</a></li>
+</ul>
+
+<table class="table table-striped bg-white data-table">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Student</th>
+            <th>Borrowed</th>
+            <th>Due</th>
+            <th>Returned</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.BookTitle</td>
+                <td>@row.StudentName</td>
+                <td>@row.BorrowedOn.ToString("yyyy-MM-dd")</td>
+                <td>@row.DueDate.ToString("yyyy-MM-dd")</td>
+                <td>@(row.ReturnedOn?.ToString("yyyy-MM-dd") ?? "-")</td>
+                <td><partial name="_LoanStatus" model="row" /></td>
+                <td class="text-end"><partial name="_ReturnButton" model="row" /></td>
+            </tr>
+        }
+    </tbody>
+</table>

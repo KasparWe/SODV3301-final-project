@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>Library Management System</h1>
+<p>Browse the library's books and keep track of borrowed books.</p>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Browse books</a>
+    <a class="btn btn-secondary" asp-controller="Profile" asp-action="Index">My loans</a>
+}
+else
+{
+    <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Login</a>
+    <a class="btn btn-secondary" asp-controller="Account" asp-action="Register">Register</a>
+}

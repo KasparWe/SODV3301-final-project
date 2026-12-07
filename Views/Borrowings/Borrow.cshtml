@@ -1,0 +1,35 @@
+@model BorrowViewModel
+@{
+    ViewData["Title"] = "Borrow a Book";
+}
+
+<h1>Borrow a Book</h1>
+
+<form asp-action="Borrow" method="post" class="bg-white p-4 rounded">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="mb-3">
+        <label asp-for="BookId" class="form-label"></label>
+        <select asp-for="BookId" asp-items="Model.Books" class="form-select">
+            <option value="">-- choose a book --</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="StudentId" class="form-label"></label>
+        <select asp-for="StudentId" asp-items="Model.Students" class="form-select">
+            <option value="">-- choose a student --</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LoanDays" class="form-label"></label>
+        <input asp-for="LoanDays" class="form-control" />
+        <span asp-validation-for="LoanDays" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Borrow</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

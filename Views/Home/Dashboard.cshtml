@@ -1,0 +1,82 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-3">Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-6 col-md">
+        <div class="bg-white border rounded p-3 mb-2">
+            <div class="text-muted">Books</div>
+            <div class="fs-3">@Model.TotalBooks</div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="bg-white border rounded p-3 mb-2">
+            <div class="text-muted">Available</div>
+            <div class="fs-3">@Model.AvailableBooks</div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="bg-white border rounded p-3 mb-2">
+            <div class="text-muted">Students</div>
+            <div class="fs-3">@Model.TotalStudents</div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="bg-white border rounded p-3 mb-2">
+            <div class="text-muted">On loan</div>
+            <div class="fs-3">@Model.ActiveLoans</div>
+        </div>
+    </div>
+    <div class="col-12 col-md">
+        <div class="bg-white border rounded p-3 mb-2">
+            <div class="text-muted">Overdue</div>
+            <div class="fs-3 text-danger">@Model.OverdueLoans</div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4">Overdue books</h2>
+@if (Model.Overdue.Count == 0)
+{
+    <p>No overdue books.</p>
+}
+else
+{
+    <table class="table table-striped bg-white">
+        <thead>
+            <tr><th>Book</th><th>Student</th><th>Due</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Overdue)
+            {
+                <tr>
+                    <td><a asp-controller="Books" asp-action="Details" asp-route-id="@row.BookId">@row.BookTitle</a></td>
+                    <td><a asp-controller="Students" asp-action="Details" asp-route-id="@row.StudentId">@row.StudentName</a></td>
+                    <td>@row.DueDate.ToString("yyyy-MM-dd")</td>
+                    <td class="text-end"><partial name="_ReturnButton" model="row" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="h4 mt-4">Recent loans</h2>
+<table class="table table-striped bg-white">
+    <thead>
+        <tr><th>Book</th><th>Student</th><th>Borrowed</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model.RecentLoans)
+        {
+            <tr>
+                <td>@row.BookTitle</td>
+                <td>@row.StudentName</td>
+                <td>@row.BorrowedOn.ToString("yyyy-MM-dd")</td>
+                <td><partial name="_LoanStatus" model="row" /></td>
+            </tr>
+        }
+    </tbody>
+</table>
