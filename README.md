@@ -11,7 +11,7 @@ dotnet run
 
 Open the URL printed in the terminal (http://localhost:5180). On startup the app applies the EF Core migrations to `library.db` (SQLite) and seeds roles, accounts and sample data. Delete `library.db` to start over.
 
-### Test accounts (Development only, from `appsettings.Development.json`)
+### Demo accounts (from `appsettings.json`, created locally and on Render)
 
 | Role | Email | Password |
 |---|---|---|
@@ -19,7 +19,7 @@ Open the URL printed in the terminal (http://localhost:5180). On startup the app
 | Librarian | librarian@library.test | Librarian#2026 |
 | Member | ava.chen@example.com | Member#2026 |
 
-These are fictional test values. Production does not load this file (see Deploy).
+These are fictional demo accounts. They are recreated every time the Render database resets. A password can be overridden with an environment variable, e.g. `Seed__Users__0__Password`.
 
 ## How the course requirements are met
 
@@ -59,8 +59,6 @@ These are fictional test values. Production does not load this file (see Deploy)
 3. **Environment** variables:
    | Key | Value |
    |---|---|
-   | `Seed__Users__0__Password` | a password for `admin@library.test` (8+ chars, upper, lower, digit). Without it no admin account is created |
-   | `Seed__Users__1__Email` / `__FullName` / `__Role` / `__Password` | optional: a Librarian demo account (`Role` = `Librarian`) |
    | `Authentication__Google__ClientId` | optional, for Google login |
    | `Authentication__Google__ClientSecret` | optional, for Google login |
 4. Deploy, wait for "live", and open `https://<name>.onrender.com`.
